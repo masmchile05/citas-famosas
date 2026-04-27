@@ -1,0 +1,36 @@
+<!-- Encabezado de la página de inicio -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- Botón para abrir el menú lateral -->
+    <ion-buttons slot="start">
+      <ion-menu-button menu="main-menu"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido principal -->
+<ion-content class="ion-padding">
+
+  <!-- Muestra la tarjeta solo si existe una cita cargada -->
+  <ion-card *ngIf="citaActual">
+    <ion-card-header>
+      <ion-card-title>Cita aleatoria</ion-card-title>
+
+      <!-- Muestra el autor de la cita -->
+      <ion-card-subtitle>{{ citaActual.autor }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Muestra la frase de la cita -->
+      <p>"{{ citaActual.frase }}"</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botón para cargar otra cita aleatoria -->
+  <ion-button expand="block" (click)="cargarCitaAleatoria()">
+    Nueva cita
+  </ion-button>
+
+</ion-content>

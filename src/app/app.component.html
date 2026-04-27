@@ -1,3 +1,47 @@
+<!-- Contenedor principal de la aplicación Ionic -->
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+
+  <!-- Menú lateral de navegación -->
+  <ion-menu side="start" menuId="main-menu" contentId="main-content">
+
+    <!-- Encabezado del menú -->
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Menú</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <!-- Contenido del menú -->
+    <ion-content>
+      <ion-list>
+
+        <!-- Opción que redirige a la página de inicio -->
+        <ion-menu-toggle auto-hide="true">
+          <ion-item button routerLink="/inicio" routerDirection="root">
+            <ion-label>Inicio</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <!-- Opción que redirige a la página de gestión de citas -->
+        <ion-menu-toggle auto-hide="true">
+          <ion-item button routerLink="/gestion-citas" routerDirection="root">
+            <ion-label>Gestión de Citas</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <!-- Opción que redirige a la página de configuración -->
+        <ion-menu-toggle auto-hide="true">
+          <ion-item button routerLink="/configuracion" routerDirection="root">
+            <ion-label>Configuración</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+      </ion-list>
+    </ion-content>
+
+  </ion-menu>
+
+  <!-- Aquí se cargan las páginas según la ruta seleccionada -->
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
 </ion-app>

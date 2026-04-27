@@ -1,0 +1,85 @@
+<!-- Encabezado de la página -->
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <!-- Botón para abrir el menú lateral -->
+    <ion-buttons slot="start">
+      <!-- Se conecta con el menú definido en app.component -->
+      <ion-menu-button menu="main-menu"></ion-menu-button>
+    </ion-buttons>
+
+    <!-- Título de la página -->
+    <ion-title>Gestión de Citas</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido principal de la página -->
+<ion-content class="ion-padding">
+
+  <!-- 
+    Formulario reactivo para ingresar nuevas citas.
+    Se utiliza *ngIf para asegurar que el formulario esté inicializado antes de renderizar.
+  -->
+  <form *ngIf="formulario" [formGroup]="formulario" (ngSubmit)="agregarCita()">
+
+    <!-- Campo de entrada para la frase -->
+    <ion-item>
+      <ion-label position="floating">Frase</ion-label>
+      <!-- Se vincula con el control 'frase' del formulario -->
+      <ion-input formControlName="frase"></ion-input>
+    </ion-item>
+
+    <!-- Mensaje de validación para la frase -->
+    <ion-text color="danger"
+      *ngIf="formulario.get('frase')?.touched && formulario.get('frase')?.invalid">
+      <p>La frase es obligatoria y debe tener mínimo 5 caracteres.</p>
+    </ion-text>
+
+    <!-- Campo de entrada para el autor -->
+    <ion-item>
+      <ion-label position="floating">Autor</ion-label>
+      <!-- Se vincula con el control 'autor' del formulario -->
+      <ion-input formControlName="autor"></ion-input>
+    </ion-item>
+
+    <!-- Mensaje de validación para el autor -->
+    <ion-text color="danger"
+      *ngIf="formulario.get('autor')?.touched && formulario.get('autor')?.invalid">
+      <p>El autor es obligatorio y debe tener mínimo 2 caracteres.</p>
+    </ion-text>
+
+    <!-- Botón que envía el formulario -->
+    <ion-button expand="block" type="submit">
+      Guardar cita
+    </ion-button>
+
+  </form>
+
+  <!-- 
+    Lista de citas.
+    Se recorre el arreglo 'citas' utilizando *ngFor.
+  -->
+  <ion-card *ngFor="let cita of citas">
+
+    <ion-card-header>
+      <!-- Se muestra el autor -->
+      <ion-card-title>{{ cita.autor }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Se muestra la frase -->
+      <p>"{{ cita.frase }}"</p>
+
+      <!-- Botón para eliminar una cita -->
+      <ion-button
+        color="danger"
+        expand="block"
+        (click)="eliminarCita(cita.id!)">
+        Eliminar
+      </ion-button>
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
